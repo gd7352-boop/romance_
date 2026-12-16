@@ -1,0 +1,415 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="build" content="2026-12-16.1">
+  <title>Before You Go</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #171b2b;
+      color: white;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .movie {
+      width: 100%;
+      max-width: 850px;
+      min-height: 480px;
+      background: linear-gradient(135deg, #303958, #8c647c);
+      border-radius: 20px;
+      padding: 35px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      box-shadow: 0 15px 40px #0008;
+      overflow: hidden;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 7vw, 4rem);
+      margin-bottom: 20px;
+    }
+
+    h2 {
+      margin-bottom: 18px;
+      font-size: 2rem;
+    }
+
+    p {
+      font-size: 1.15rem;
+      line-height: 1.7;
+      max-width: 650px;
+      margin: 0 auto 20px;
+    }
+
+    .characters {
+      display: flex;
+      justify-content: center;
+      gap: 35px;
+      margin: 25px 0;
+      flex-wrap: wrap;
+    }
+
+    .character {
+      background: #ffffff20;
+      border: 1px solid #ffffff55;
+      border-radius: 15px;
+      padding: 20px;
+      min-width: 180px;
+    }
+
+    .emoji {
+      font-size: 65px;
+      margin-bottom: 10px;
+    }
+
+    button {
+      border: none;
+      border-radius: 30px;
+      padding: 14px 25px;
+      margin: 8px;
+      background: #f3c6d8;
+      color: #29213b;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: transform 0.2s, background 0.2s;
+    }
+
+    button:hover {
+      background: white;
+      transform: scale(1.05);
+    }
+
+    .choices {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 15px;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .fade {
+      animation: fadeIn 1s ease;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(15px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .scene-number {
+      color: #f8d8e8;
+      font-size: 14px;
+      margin-bottom: 15px;
+      letter-spacing: 3px;
+    }
+
+    @media (max-width: 600px) {
+      .movie {
+        padding: 20px;
+        min-height: 520px;
+      }
+
+      .characters {
+        gap: 12px;
+      }
+
+      .character {
+        min-width: 130px;
+      }
+
+      button {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="movie">
+    <section id="screen" class="fade">
+
+      <div class="scene-number">AN INTERACTIVE STORY</div>
+
+      <h1>BEFORE YOU GO</h1>
+
+      <p>
+        A story about love, memories,
+        difficult choices and goodbye.
+      </p>
+
+      <button onclick="startMovie()">
+        START MOVIE
+      </button>
+
+    </section>
+  </main>
+
+  <script>
+    const screen = document.getElementById("screen");
+
+    let firstChoice = "";
+    let secondChoice = "";
+
+    function showScene(content) {
+      screen.classList.remove("fade");
+
+      void screen.offsetWidth;
+
+      screen.innerHTML = content;
+      screen.classList.add("fade");
+    }
+
+    function startMovie() {
+      firstChoice = "";
+      secondChoice = "";
+
+      scene1();
+    }
+
+    function scene1() {
+      showScene(`
+        <div class="scene-number">SCENE 1</div>
+        <h2>An Unexpected Day</h2>
+
+        <div class="characters">
+          <div class="character">
+            <div class="emoji">👩🏻</div>
+            <h3>Sofía</h3>
+            <p>Shy, sweet and sensitive.</p>
+          </div>
+
+          <div class="character">
+            <div class="emoji">👦🏻</div>
+            <h3>Daniel</h3>
+            <p>Serious, reserved and sensitive.</p>
+          </div>
+        </div>
+
+        <p>
+          Sofía meets Daniel at school.
+          They begin talking and slowly become friends.
+        </p>
+
+        <button onclick="scene2()">Continue</button>
+      `);
+    }
+
+    function scene2() {
+      showScene(`
+        <div class="scene-number">SCENE 2</div>
+        <h2>Something Is Changing</h2>
+
+        <p>
+          Sofía and Daniel spend more time together.
+          Their friendship becomes something special.
+        </p>
+
+        <p>
+          Daniel: "I feel happy whenever I'm with you."
+        </p>
+
+        <button onclick="scene3()">Continue</button>
+      `);
+    }
+
+    function scene3() {
+      showScene(`
+        <div class="scene-number">SCENE 3</div>
+        <h2>The News</h2>
+
+        <p>
+          Daniel discovers that his family
+          will move to another city.
+        </p>
+
+        <p>
+          Daniel: "I don't know how to tell Sofía..."
+        </p>
+
+        <button onclick="scene4()">Continue</button>
+      `);
+    }
+
+    function scene4() {
+      showScene(`
+        <div class="scene-number">SCENE 4</div>
+        <h2>A Difficult Decision</h2>
+
+        <p>
+          Daniel tells Sofía the truth.
+          She has to decide what to do.
+        </p>
+
+        <p>What should Sofía do?</p>
+
+        <div class="choices">
+          <button onclick="chooseFirst('love')">
+            Tell him how she feels ❤️
+          </button>
+
+          <button onclick="chooseFirst('silent')">
+            Hide her feelings 💔
+          </button>
+        </div>
+      `);
+    }
+
+    function chooseFirst(choice) {
+      firstChoice = choice;
+
+      if (choice === "love") {
+        showScene(`
+          <div class="scene-number">YOUR CHOICE</div>
+          <h2>She Tells the Truth</h2>
+          <p>
+            Sofía: "Daniel, I don't want you to leave
+            without knowing that I love you."
+          </p>
+          <button onclick="scene5()">Continue</button>
+        `);
+      } else {
+        showScene(`
+          <div class="scene-number">YOUR CHOICE</div>
+          <h2>She Stays Silent</h2>
+          <p>
+            Sofía decides not to reveal her feelings.
+            Daniel wonders what she really thinks.
+          </p>
+          <button onclick="scene5()">Continue</button>
+        `);
+      }
+    }
+
+    function scene5() {
+      showScene(`
+        <div class="scene-number">SCENE 5</div>
+        <h2>Before You Go</h2>
+
+        <p>
+          The day of Daniel's departure arrives.
+          They meet one last time at the station.
+        </p>
+
+        <p>
+          What should they do?
+        </p>
+
+        <div class="choices">
+          <button onclick="chooseSecond('together')">
+            Promise to stay together ❤️
+          </button>
+
+          <button onclick="chooseSecond('goodbye')">
+            Say goodbye and move on 🌧️
+          </button>
+        </div>
+      `);
+    }
+
+    function chooseSecond(choice) {
+      secondChoice = choice;
+
+      if (firstChoice === "love" && choice === "together") {
+        romanticEnding();
+      } else {
+        goodbyeEnding();
+      }
+    }
+
+    function romanticEnding() {
+      showScene(`
+        <div class="scene-number">ENDING 1</div>
+        <h2>A Love That Remains ❤️</h2>
+
+        <p>
+          Sofía and Daniel promise to stay together.
+          Even though they will live far apart,
+          they decide to keep their love alive.
+        </p>
+
+        <p>
+          Sometimes distance cannot separate
+          two people who truly care about each other.
+        </p>
+
+        <h3>THE END</h3>
+
+        <button onclick="credits()">Credits</button>
+        <button onclick="startMovie()">Restart</button>
+      `);
+    }
+
+    function goodbyeEnding() {
+      showScene(`
+        <div class="scene-number">ENDING 2</div>
+        <h2>Memories Forever 💔</h2>
+
+        <p>
+          Sofía and Daniel say goodbye.
+          They understand that sometimes
+          loving someone means letting them go.
+        </p>
+
+        <p>
+          They will always remember
+          the moments they shared.
+        </p>
+
+        <h3>THE END</h3>
+
+        <button onclick="credits()">Credits</button>
+        <button onclick="startMovie()">Restart</button>
+      `);
+    }
+
+    function credits() {
+      showScene(`
+        <div class="scene-number">ENDING CREDITS</div>
+        <h2>Before You Go</h2>
+
+        <p>
+          Story and characters: Original creation
+        </p>
+
+        <p>
+          Animation: Interactive Movie Project
+        </p>
+
+        <p>
+          Thank you for watching!
+        </p>
+
+        <button onclick="startMovie()">Watch Again</button>
+      `);
+    }
+  </script>
+
+</body>
+</html>
